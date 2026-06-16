@@ -1,0 +1,94 @@
+/* Memo (Vditor IR) — コンテンツ本体の font-size を上書き（vditor 既定 16px） */
+
+.memo-editor-host .vditor-ir pre.vditor-reset,
+.memo-editor-host .vditor-ir .vditor-reset {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: var(--text-main) !important;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset h1,
+.memo-editor-host .vditor-ir .vditor-reset h2,
+.memo-editor-host .vditor-ir .vditor-reset h3,
+.memo-editor-host .vditor-ir .vditor-reset h4 {
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 0.6em;
+  margin-bottom: 0.35em;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset h1 {
+  font-size: 15px !important;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset h2 {
+  font-size: 14px !important;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset h3 {
+  font-size: 13px !important;
+  color: var(--accent);
+}
+
+.memo-editor-host .vditor-ir .vditor-reset h4 {
+  font-size: 12px !important;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset p {
+  margin: 0.3em 0 !important;
+  line-height: 1.5 !important;
+  font-size: 12px !important;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset li {
+  font-size: 12px !important;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset blockquote {
+  margin: 0.8em 0;
+  padding: 0.4em 1em;
+  color: var(--text-sub);
+  border-left: 3px solid var(--accent);
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset a:hover {
+  opacity: 0.85;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset code:not(pre code) {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 0.92em;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.4em 0;
+  background: none;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset ul,
+.memo-editor-host .vditor-ir .vditor-reset ol {
+  margin: 0.35em 0 !important;
+  padding-left: 1em !important;
+}
+
+.memo-editor-host .vditor-ir .vditor-reset li {
+  margin: 0.15em 0 !important;
+}

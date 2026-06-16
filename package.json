@@ -1,0 +1,64 @@
+{
+  "name": "cadence",
+  "productName": "Cadence",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/ensure-calendar-bridge.js && electron .",
+    "build:calendar-bridge": "bash scripts/build-calendar-bridge.sh",
+    "postinstall": "node scripts/ensure-calendar-bridge.js",
+    "pack": "npm run build:calendar-bridge && electron-builder --dir",
+    "dist": "npm run build:calendar-bridge && electron-builder --mac"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "タスクとプロジェクト管理で日々のリズムを作る",
+  "build": {
+    "appId": "local.cadence.app",
+    "productName": "Cadence",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "quick-add.html",
+      "quick-add.css",
+      "quick-add.js",
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "style.css",
+      "memo-theme.css",
+      "package.json",
+      "native/fetch-calendar-events",
+      "node_modules/vditor/dist/**/*",
+      "node_modules/node-ical/**/*",
+      "!dist/**"
+    ],
+    "asarUnpack": [
+      "native/fetch-calendar-events"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSCalendarsFullAccessUsageDescription": "Week ビューに Mac のカレンダー予定を表示するために使用します。",
+        "NSCalendarsUsageDescription": "Week ビューに Mac のカレンダー予定を表示するために使用します。"
+      }
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "node-ical": "^0.26.1",
+    "vditor": "^3.11.2"
+  }
+}

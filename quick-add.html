@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="quick-add.css" />
+</head>
+<body>
+  <div class="qa-root" id="qaRoot">
+    <div class="qa-card">
+      <span class="qa-icon">＋</span>
+      <input id="qaInput" type="text" placeholder="タスクを追加  —  @ でプロジェクト指定 / Enter 保存 / Esc 閉じる" autocomplete="off" spellcheck="false" />
+      <button class="qa-hint" id="qaHint" type="button" title="保存先">Inbox</button>
+    </div>
+    <ul class="qa-menu" id="qaMenu" hidden></ul>
+  </div>
+  <script src="quick-add.js"></script>
+</body>
+</html>

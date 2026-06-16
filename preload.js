@@ -1,0 +1,38 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('api', {
+  getData: () => ipcRenderer.invoke('get-data'),
+  setActiveBoard: (boardId) => ipcRenderer.invoke('set-active-board', boardId),
+  addBoard: (data) => ipcRenderer.invoke('add-board', data),
+  updateBoard: (data) => ipcRenderer.invoke('update-board', data),
+  moveBoard: (data) => ipcRenderer.invoke('move-board', data),
+  deleteBoard: (id) => ipcRenderer.invoke('delete-board', id),
+  setBoardArchived: (payload) => ipcRenderer.invoke('set-board-archived', payload),
+  addCard: (data) => ipcRenderer.invoke('add-card', data),
+  updateCard: (data) => ipcRenderer.invoke('update-card', data),
+  moveCard: (data) => ipcRenderer.invoke('move-card', data),
+  deleteCard: (id) => ipcRenderer.invoke('delete-card', id),
+  addMemo: (data) => ipcRenderer.invoke('add-memo', data),
+  updateMemo: (data) => ipcRenderer.invoke('update-memo', data),
+  deleteMemo: (id) => ipcRenderer.invoke('delete-memo', id),
+  updateSettings: (settings) => ipcRenderer.invoke('update-settings', settings),
+  getCalendarEvents: (range) => ipcRenderer.invoke('get-calendar-events', range),
+  getCalendars: () => ipcRenderer.invoke('get-calendars'),
+  hideCalendarEvent: (eventMeta) => ipcRenderer.invoke('hide-calendar-event', eventMeta),
+  unhideCalendarEvent: (eventMeta) => ipcRenderer.invoke('unhide-calendar-event', eventMeta),
+  setCalendarEventHighlight: (eventMeta) => ipcRenderer.invoke('set-calendar-event-highlight', eventMeta),
+  openExternal: (url) => ipcRenderer.invoke('open-external', url),
+  addRoutine: (payload) => ipcRenderer.invoke('add-routine', payload),
+  updateRoutine: (payload) => ipcRenderer.invoke('update-routine', payload),
+  deleteRoutine: (id) => ipcRenderer.invoke('delete-routine', id),
+  moveRoutine: (payload) => ipcRenderer.invoke('move-routine', payload),
+  toggleRoutineCheck: (payload) => ipcRenderer.invoke('toggle-routine-check', payload),
+  updateRoutineMemo: (payload) => ipcRenderer.invoke('update-routine-memo', payload),
+  // クイック追加の小窓用
+  quickAddSubmit: (payload) => ipcRenderer.invoke('quick-add-submit', payload),
+  quickAddResize: (height) => ipcRenderer.invoke('quick-add-resize', height),
+  closeQuickAdd: (yieldFocus) => ipcRenderer.invoke('close-quick-add', yieldFocus),
+  onQuickAddShown: (callback) => ipcRenderer.on('quick-add-shown', () => callback()),
+  // メインウィンドウが外部からのデータ変更を受け取って再描画するため
+  onDataChanged: (callback) => ipcRenderer.on('data-changed', () => callback()),
+});

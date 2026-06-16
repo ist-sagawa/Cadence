@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence</title>
+  <link rel="stylesheet" href="node_modules/vditor/dist/index.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="memo-theme.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-titlebar" aria-hidden="true"></div>
+      <button class="sidebar-nav-item" id="weekNav" type="button">Week</button>
+      <button class="sidebar-nav-item" id="allTasksNav" type="button">All Tasks</button>
+      <button class="sidebar-nav-item" id="routineNav" type="button">Routine</button>
+      <ul class="board-list" id="boardList"></ul>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="main-header-left">
+          <div class="board-title-row">
+            <h1 class="view-title" id="boardTitle">プロジェクト</h1>
+            <span class="category-badge" id="boardCategoryBadge"></span>
+          </div>
+          <span class="view-meta" id="boardMeta"></span>
+        </div>
+
+        <div class="main-header-actions">
+          <div class="tab-actions" id="taskActions">
+            <button class="ghost-btn" id="editBoardBtn" type="button">設定</button>
+            <button class="primary-btn" id="addCardBtn" type="button">+ タスク</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-body">
+        <section class="tab-panel" id="taskPanel">
+          <div class="project-workspace">
+            <div class="kanban" id="kanban"></div>
+            <aside class="memo-pane">
+              <span class="memo-meta" id="memoMeta"></span>
+              <div class="memo-editor-host" id="memoEditorHost"></div>
+              <p class="memo-empty-state hidden" id="memoEmptyState"></p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="tab-panel hidden" id="weekPanel">
+          <div class="week-toolbar">
+            <div class="week-nav">
+              <button class="week-nav-btn" id="weekPrevBtn" type="button" aria-label="前の週">‹</button>
+              <span class="week-range-label" id="weekRangeLabel"></span>
+              <button class="week-nav-btn" id="weekNextBtn" type="button" aria-label="次の週">›</button>
+              <button class="ghost-btn" id="weekTodayBtn" type="button">今週</button>
+            </div>
+            <button class="ghost-btn" id="calendarSettingsBtn" type="button">カレンダー連携</button>
+          </div>
+          <p class="week-calendar-status" id="weekCalendarStatus"></p>
+          <div class="week-layout">
+            <aside class="week-unscheduled">
+              <header class="week-unscheduled-header">
+                <span class="week-unscheduled-title">期限なし</span>
+                <span class="week-unscheduled-count" id="weekUnscheduledCount">0 件</span>
+              </header>
+              <p class="week-unscheduled-hint">タスクを日付列へドラッグで期限設定。ステータスは各タスクのバッジをクリックで変更できます。</p>
+              <div class="week-tasks week-unscheduled-tasks" id="weekUnscheduledTasks"></div>
+            </aside>
+            <div class="week-grid" id="weekGrid"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel hidden" id="allTasksPanel">
+          <div class="all-tasks-toolbar">
+            <div class="filter-group">
+              <span class="filter-group-label">分類</span>
+              <div class="filter-toggle-group" id="allTasksCategoryFilter">
+                <button type="button" class="filter-toggle is-active" data-value="all">All</button>
+                <button type="button" class="filter-toggle" data-value="client">Client</button>
+                <button type="button" class="filter-toggle" data-value="internal">Internal</button>
+                <button type="button" class="filter-toggle" data-value="personal">Personal</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-group-label">ステータス</span>
+              <div class="filter-toggle-group" id="allTasksStatusFilter">
+                <button type="button" class="filter-toggle is-active" data-value="all">All</button>
+                <button type="button" class="filter-toggle" data-value="todo">Todo</button>
+                <button type="button" class="filter-toggle" data-value="doing">Doing</button>
+                <button type="button" class="filter-toggle" data-value="done">Done</button>
+              </div>
+            </div>
+          </div>
+          <form class="all-tasks-add-form" id="allTasksAddForm">
+            <input type="text" id="allTasksAddInput" placeholder="タスクを追加（プロジェクト指定なし）…" autocomplete="off" />
+            <button class="primary-btn" type="submit">追加</button>
+          </form>
+          <div class="all-tasks-list" id="allTasksList"></div>
+        </section>
+
+        <section class="tab-panel hidden" id="routinePanel">
+          <div class="routine-toolbar">
+            <p class="routine-date" id="routineDateLabel"></p>
+            <p class="routine-progress" id="routineProgressLabel"></p>
+          </div>
+          <div class="routine-list" id="routineList"></div>
+          <form class="routine-add-form" id="routineAddForm">
+            <input type="text" id="routineAddInput" placeholder="毎日やることを追加…" autocomplete="off" />
+            <button class="primary-btn" type="submit">追加</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- プロジェクト編集モーダル -->
+  <div class="modal-overlay hidden" id="boardModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="boardModalTitle">プロジェクト</span>
+        <button class="modal-close" id="boardModalClose" type="button">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="boardNameInput">名前</label>
+          <input type="text" id="boardNameInput" placeholder="プロジェクト名" />
+        </div>
+        <div class="field">
+          <label for="boardCategorySelect">分類</label>
+          <select id="boardCategorySelect">
+            <option value="client">Client</option>
+            <option value="internal">Internal</option>
+            <option value="personal">Personal</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ghost-btn hidden" id="archiveBoardBtn" type="button">Archive</button>
+        <button class="ghost-btn hidden" id="restoreBoardBtn" type="button">Restore</button>
+        <button class="danger-btn hidden" id="deleteBoardBtn" type="button">Delete</button>
+        <div class="modal-footer-right">
+          <button class="ghost-btn" id="boardModalCancel" type="button">キャンセル</button>
+          <button class="primary-btn" id="boardModalSave" type="button">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カレンダー連携 -->
+  <div class="modal-overlay hidden" id="calendarModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">カレンダー連携</span>
+        <button class="modal-close" id="calendarModalClose" type="button">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <span class="field-label">連携方法</span>
+          <label class="radio-option">
+            <input type="radio" name="calendarSource" id="calendarSourceMac" value="macos" checked />
+            Mac のカレンダー（Google 同期済みの予定も表示）
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="calendarSource" id="calendarSourceIcs" value="ics" />
+            ICS URL（Google カレンダーなど）
+          </label>
+        </div>
+        <div class="field hidden" id="calendarIcsField">
+          <label for="calendarIcsInput">ICS 登録 URL</label>
+          <input type="url" id="calendarIcsInput" placeholder="https://calendar.google.com/calendar/ical/..." />
+          <p class="field-hint">Google カレンダー: 設定 → <strong>マイカレンダーの設定</strong> → カレンダー名 → <strong>カレンダーの統合</strong></p>
+        </div>
+        <p class="field-hint" id="calendarMacHint">Mac の「カレンダー」アプリに表示されている予定を読み込みます。初回は macOS からカレンダーアクセスの許可を求められます。</p>
+        <div class="field" id="calendarFilterSection">
+          <span class="field-label">表示するカレンダー</span>
+          <div class="calendar-list" id="calendarList">
+            <p class="field-hint">読み込み中…</p>
+          </div>
+          <p class="field-hint">チェックを外したカレンダーの予定は Week ビューに表示されません。</p>
+        </div>
+        <div class="field">
+          <label for="calendarHiddenKeywords">非表示キーワード</label>
+          <textarea id="calendarHiddenKeywords" rows="3" placeholder="1行に1キーワード（例: 定例 / ランチ）"></textarea>
+          <p class="field-hint">タイトルに含まれる予定をまとめて非表示にします（任意）。</p>
+        </div>
+        <div class="field">
+          <span class="field-label">非表示にした予定</span>
+          <div class="hidden-events-list" id="hiddenEventsList">
+            <p class="field-hint">非表示の予定はありません。</p>
+          </div>
+          <p class="field-hint">Week ビューの予定にカーソルを合わせて × を押すと、ここに追加されます。</p>
+        </div>
+        <div class="field">
+          <span class="field-label">色を付けた予定</span>
+          <div class="hidden-events-list" id="highlightedEventsList">
+            <p class="field-hint">色付きの予定はありません。</p>
+          </div>
+          <p class="field-hint">Week ビューの予定にカーソルを合わせて赤い丸を押すと、ここにも表示されます。</p>
+        </div>
+        <div class="field">
+          <label for="calendarHighlightRules">強調ルール（キーワード）</label>
+          <textarea id="calendarHighlightRules" rows="4" placeholder="1行に1キーワード&#10;面接&#10;締切"></textarea>
+          <p class="field-hint">1行に1キーワード。タイトルに含まれる予定は赤で表示（個別設定より優先度は低い）。</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button class="ghost-btn" id="calendarModalCancel" type="button">キャンセル</button>
+          <button class="primary-btn" id="calendarModalSave" type="button">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="node_modules/vditor/dist/index.min.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
